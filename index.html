@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jacobian – Interactive 3D Model</title>
+<meta name="description" content="Interactive 3D demonstration: a unit cube transforms into a parallelepiped with volume scaled by the Jacobian J = 4.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="panel" id="title"><h1>Jacobian – Cube → Parallelepiped</h1><p>Drag to rotate · scroll to zoom · right-drag to pan</p></div>
+<div class="panel" id="eq"><div>u = x + y + z</div><div>v = x − y + z</div><div>w = x + y − z</div><div style="margin-top:6px">J = <b>4</b></div></div>
+<div class="panel" id="mat"><div class="small">Current transformation matrix A(t)</div><pre id="mtx" style="margin:6px 0 0;font:15px Consolas,monospace"></pre></div>
+<div class="panel" id="ctrl">
+ <div class="row"><span class="small">Volume</span><span id="vol">1.00</span><span class="small">cubic units</span>
+  <input id="t" type="range" min="0" max="1" step="0.001" value="0" aria-label="Transformation progress">
+  <button id="play">▶ Play</button><button class="alt" id="reset">Reset</button></div>
+ <div class="row" style="margin-top:8px"><label><input type="checkbox" id="rot" checked> Auto-rotate</label>
+  <label><input type="checkbox" id="ghost" checked> Show original cube</label>
+  <label><input type="checkbox" id="loop" checked> Loop</label>
+  <span class="small">Volume = |J| × original volume = 4 × 1 = 4</span></div>
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
